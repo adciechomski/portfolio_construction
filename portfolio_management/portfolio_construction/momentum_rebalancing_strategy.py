@@ -3,8 +3,12 @@ import numpy as np
 import pandas as pd
 
 class MomentumRebalancingStrategy:
+    """Month-end rebalancing strategy."""
 
     def build_weights(self, momentum: pd.DataFrame, top_pct: float = 0.3) -> pd.DataFrame:
+        """At each month end, select top_pct assets by momentum and assign equal weights
+        for every day until next rebalance. Returns a daily weights DataFrame aligned to momentum.index.
+        """
 
         idx = momentum.index
         month_ends = idx.to_period('M').to_timestamp('M')

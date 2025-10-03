@@ -72,3 +72,6 @@ __pycache__/
 
 # IDE/workspace
 .vscode/
+
+momentum_cumulative_return.png
+*cumulative_return.png

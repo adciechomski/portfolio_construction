@@ -1,4 +1,4 @@
-""" Public API for the portfolio_construction package."""
+""" Public API for the portfolio_construction subpackage."""
 
 from .momentum_rebalancing_strategy import MomentumRebalancingStrategy
 

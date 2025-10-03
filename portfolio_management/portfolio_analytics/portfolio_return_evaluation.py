@@ -11,6 +11,7 @@ class PortfolioReturnEvaluator:
             self.data_loader = data_loader
 
     def analyze_portfolio_returns_from_df(self, portfolio_weights: pd.DataFrame, returns_wide: pd.DataFrame) -> pd.Series:
+        """Given daily weights and daily returns, method calculates portfolio daily returns."""
 
         w = portfolio_weights.reindex_like(returns_wide).fillna(0.0)
         r = returns_wide.reindex_like(w).fillna(0.0)

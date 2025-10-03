@@ -1,4 +1,4 @@
-"""Top-level package for portfolio management helpers."""
+"""Top-level package for portfolio management API."""
 
 __all__ = [
     'data',

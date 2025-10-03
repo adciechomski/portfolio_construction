@@ -7,8 +7,9 @@ from portfolio_management.quant_factors.momentum.product_momentum_strategy impor
 from portfolio_management.quant_factors.momentum.log_momentum_strategy import LogMomentumStrategy
 
 
-def main(data_source_path: str = 'returns.npz', loader: str = 'default', fill_na: bool = True) -> None:
+def research_process(data_source_path: str = 'returns.npz', loader: str = 'default', fill_na: bool = True) -> None:
 
+    # Chooseing data loader
     if loader == 'smart':
         data_loader = SmartNPZLoader(fill_nan_returns=fill_na)
     else:
@@ -23,16 +24,16 @@ def main(data_source_path: str = 'returns.npz', loader: str = 'default', fill_na
     momentum2 = momentum_strategy2.compute_momentum_from_df(returns_wide_per_asset_df, lookback=250)
     # assert momentum1.equals(momentum2), "Momentum results differ between path and DataFrame input due to floating point precision issues"
 
-
     portfolio_construction_strategy = MomentumRebalancingStrategy()
     portfolio_solution = portfolio_construction_strategy.build_weights(momentum1, top_pct=0.3)
 
     portfolio_performance = PortfolioReturnEvaluator()
-    portfolio_returns = portfolio_performance.analyze_portfolio_returns_from_path(portfolio_solution, data_source_path)
+
+    #here we can choose to load returns from path or use preloaded returns DataFrame    portfolio_returns = portfolio_performance.analyze_portfolio_returns_from_path(portfolio_solution, data_source_path)
     portfolio_returns = portfolio_performance.analyze_portfolio_returns_from_df(portfolio_solution, returns_wide_per_asset_df)
     cumulative_return = (1 + portfolio_returns).cumprod()
 
-    out = 'momentum_cumulative_return.png'
+    out = 'cumulative_return.png'
     plt.figure(figsize=(9, 5))
     plt.plot(cumulative_return.index, cumulative_return.values, label='Momentum Top30%')
     plt.ylabel('Cumulative Return')
@@ -45,4 +46,4 @@ def main(data_source_path: str = 'returns.npz', loader: str = 'default', fill_na
 
 
 if __name__ == '__main__':
-    main('returns.npz')
+    research_process('returns.npz', "degault", fill_na=True)
